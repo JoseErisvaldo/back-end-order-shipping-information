@@ -15,8 +15,8 @@ export class OrderController {
     return this.getOrdersUseCase.execute();
   }
 
-  @Get(':id')
-  async findById(@Param('id') id: string): Promise<OrderEntity> {
-    return this.getOrderByIdUseCase.execute(id);
+  @Get(':idLegacy')
+  async findById(@Param('idLegacy') idLegacy: string): Promise<OrderEntity> {
+    return this.getOrderByIdUseCase.execute(idLegacy);
   }
 }

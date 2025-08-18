@@ -15,7 +15,7 @@ export class TypeOrmOrderRepository implements OrderRepository {
     return this.repo.find();
   }
 
-  async findById(id: string): Promise<OrderEntity | null> {
-    return this.repo.findOne({ where: { id } });
+  async findById(idLegacy: number): Promise<OrderEntity | null> {
+    return this.repo.findOne({ where: { idLegacy } });
   }
 }

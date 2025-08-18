@@ -2,5 +2,5 @@ import { OrderEntity } from 'src/modules/receivers/ReceiverDelivery/entities/ord
 
 export abstract class OrderRepository {
   abstract findAll(): Promise<OrderEntity[]>;
-  abstract findById(id: string): Promise<OrderEntity | null>;
+  abstract findById(idLegacy: number): Promise<OrderEntity | null>;
 }
