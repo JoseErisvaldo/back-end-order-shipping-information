@@ -12,32 +12,32 @@ export class OrderEntity {
   id: string;
 
   @Column({ type: 'int' })
-  id_service: number;
+  id_service?: number;
 
   @Column({ unique: true, nullable: true })
-  id_legacy: number;
+  idLegacy: number;
 
   @Column({ type: 'text', nullable: true })
-  edi: string;
+  edi?: string;
 
   @Column({ type: 'text', nullable: true })
-  operational: string;
+  operational?: string;
 
   @Column({ type: 'text', nullable: true })
-  rules: string;
+  rules?: string;
 
   @Column({ type: 'text', nullable: true })
-  previous_cargo_documents: string;
+  previousCargoDocuments?: string;
 
   @Column({ type: 'text', nullable: true })
-  delivery_info: string;
+  deliveryInfo?: string;
 
   @Column({ type: 'jsonb' })
   payload: Record<string, any>;
 
   @CreateDateColumn({ type: 'timestamp' })
-  created_at: Date;
+  createdAt: Date;
 
   @UpdateDateColumn({ type: 'timestamp' })
-  updated_at: Date;
+  updatedAt: Date;
 }

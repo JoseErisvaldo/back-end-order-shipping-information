@@ -14,7 +14,7 @@ export class createShippingInformationDto {
   id_service: number;
 
   @Column({ type: 'bigint', nullable: true })
-  id_legacy: number;
+  idLegacy: number;
 
   @Column({ type: 'text', nullable: true })
   edi: string;
@@ -26,14 +26,14 @@ export class createShippingInformationDto {
   rules: string;
 
   @Column({ type: 'text', nullable: true })
-  previous_cargo_documents: string;
+  previousCargoDocuments: string;
 
   @Column({ type: 'text', nullable: true })
-  delivery_info: string;
+  deliveryInfo: string;
 
   @Column({ type: 'jsonb' })
   payload: Record<string, any>;
 
   @CreateDateColumn()
-  created_at: Date;
+  createdAt: Date;
 }

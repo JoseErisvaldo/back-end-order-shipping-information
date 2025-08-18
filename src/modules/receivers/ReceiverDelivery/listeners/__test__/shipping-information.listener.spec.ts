@@ -48,7 +48,9 @@ describe('ShippingInformationListener', () => {
 
     await listener.handleMessage(simplePayload);
 
+    // eslint-disable-next-line @typescript-eslint/unbound-method
     expect(worker.process).toHaveBeenCalledTimes(1);
+    // eslint-disable-next-line @typescript-eslint/unbound-method
     expect(worker.process).toHaveBeenCalledWith(simplePayload);
   });
 
@@ -59,6 +61,7 @@ describe('ShippingInformationListener', () => {
 
     await listener.handleMessage(simplePayload);
 
+    // eslint-disable-next-line @typescript-eslint/unbound-method
     expect(worker.process).toHaveBeenCalledTimes(2);
   });
 
@@ -67,6 +70,7 @@ describe('ShippingInformationListener', () => {
 
     await listener.handleMessage(simplePayload);
 
+    // eslint-disable-next-line @typescript-eslint/unbound-method
     expect(worker.process).toHaveBeenCalledTimes(3);
   });
 
@@ -76,6 +80,7 @@ describe('ShippingInformationListener', () => {
 
     await listener.handleMessage(differentPayload);
 
+    // eslint-disable-next-line @typescript-eslint/unbound-method
     expect(worker.process).toHaveBeenCalledWith(differentPayload);
   });
 
@@ -83,6 +88,7 @@ describe('ShippingInformationListener', () => {
     await listener.handleMessage(null as any);
     await listener.handleMessage(undefined as any);
 
+    // eslint-disable-next-line @typescript-eslint/unbound-method
     expect(worker.process).not.toHaveBeenCalled();
   });
 
@@ -91,6 +97,7 @@ describe('ShippingInformationListener', () => {
 
     await listener.handleMessage(simplePayload);
 
+    // eslint-disable-next-line @typescript-eslint/unbound-method
     expect(worker.process).toHaveBeenCalledTimes(
       config.getListenerConfig().maxRetries,
     );
