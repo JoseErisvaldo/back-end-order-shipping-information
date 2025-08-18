@@ -2,20 +2,20 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { OrderRepository } from '../../domain/repositories/order.repository';
-import { Order } from 'src/modules/receivers/ReceiverDelivery/entities/order.entity';
+import { OrderEntity } from 'src/modules/receivers/ReceiverDelivery/entities/order-entity';
 
 @Injectable()
 export class TypeOrmOrderRepository implements OrderRepository {
   constructor(
-    @InjectRepository(Order)
-    private readonly repo: Repository<Order>,
+    @InjectRepository(OrderEntity)
+    private readonly repo: Repository<OrderEntity>,
   ) {}
 
-  async findAll(): Promise<Order[]> {
+  async findAll(): Promise<OrderEntity[]> {
     return this.repo.find();
   }
 
-  async findById(id: string): Promise<Order | null> {
+  async findById(id: string): Promise<OrderEntity | null> {
     return this.repo.findOne({ where: { id } });
   }
 }

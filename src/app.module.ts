@@ -3,7 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ReceiverModule } from './modules/receivers/receiver.module';
 import { OrdersModule } from './orders/orders.module';
-import { Order } from './modules/receivers/ReceiverDelivery/entities/order.entity';
+import { OrderEntity } from './modules/receivers/ReceiverDelivery/entities/order-entity';
 import { createShippingInformationDto } from './modules/receivers/ReceiverDelivery/dtos/create-shipping-information.dto';
 
 @Module({
@@ -20,7 +20,7 @@ import { createShippingInformationDto } from './modules/receivers/ReceiverDelive
       password: process.env.DB_PASSWORD,
       synchronize: true,
       logging: false,
-      entities: [createShippingInformationDto, Order],
+      entities: [createShippingInformationDto, OrderEntity],
       ssl: process.env.DB_SSL === 'true',
       extra:
         process.env.DB_SSL === 'true'

@@ -7,7 +7,7 @@ import {
 } from 'typeorm';
 
 @Entity('service_orders')
-export class Order {
+export class OrderEntity {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 

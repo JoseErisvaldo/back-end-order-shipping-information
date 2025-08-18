@@ -1,20 +1,22 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { ServiceWorker } from './ReceiverDelivery/workers/ShippingInformation';
-import { shippingInformationController } from './ReceiverDelivery/controllers/shipping-information.controller';
-import { createShippingInformationDto } from './ReceiverDelivery/dtos/create-shipping-information.dto';
+import { ShippingInformationController } from './ReceiverDelivery/controllers/shipping-information.controller';
 import { ShippingInformationListener } from './ReceiverDelivery/listeners/shipping-information.listener';
-import { processShippingInformationUseCase } from './ReceiverDelivery/useCases/process-shipping-information.use-case';
+import { ProcessShippingInformationUseCase } from './ReceiverDelivery/useCases/process-shipping-information.use-case';
+import { ShippingInformationConfig } from '../config/shipping-information.config';
+import { OrderEntity } from './ReceiverDelivery/entities/order-entity';
+import { ServiceWorker } from './ReceiverDelivery/workers/shipping-Information-workers';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([createShippingInformationDto])],
+  imports: [TypeOrmModule.forFeature([OrderEntity])],
   providers: [
-    processShippingInformationUseCase,
+    ProcessShippingInformationUseCase,
     ServiceWorker,
     ShippingInformationListener,
-    shippingInformationController,
+    ShippingInformationController,
+    ShippingInformationConfig,
   ],
   exports: [ServiceWorker],
-  controllers: [shippingInformationController],
+  controllers: [ShippingInformationController],
 })
 export class ReceiverModule {}

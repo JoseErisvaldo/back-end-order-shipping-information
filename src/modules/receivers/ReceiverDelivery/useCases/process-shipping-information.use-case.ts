@@ -1,18 +1,18 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { createShippingInformationDto } from '../dtos/create-shipping-information.dto';
+import { OrderEntity } from '../entities/order-entity';
 
 @Injectable()
-export class processShippingInformationUseCase {
-  private readonly logger = new Logger(processShippingInformationUseCase.name);
+export class ProcessShippingInformationUseCase {
+  private readonly logger = new Logger(ProcessShippingInformationUseCase.name);
 
   constructor(
-    @InjectRepository(createShippingInformationDto)
-    private readonly repo: Repository<createShippingInformationDto>,
+    @InjectRepository(OrderEntity)
+    private readonly repo: Repository<OrderEntity>,
   ) {}
 
-  async execute(raw: any) {
+  async execute(raw: OrderEntity) {
     const parsedPayload =
       typeof raw.payload === 'string' ? JSON.parse(raw.payload) : raw.payload;
 
@@ -25,7 +25,7 @@ export class processShippingInformationUseCase {
     });
 
     if (serviceOrder) {
-      serviceOrder = Object.assign(serviceOrder, {
+      Object.assign(serviceOrder, {
         id_service: raw.id_service,
         edi: parsedPayload.edi ?? null,
         operational: parsedPayload.operational ?? null,
