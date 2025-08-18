@@ -8,7 +8,7 @@ describe('ShippingInformationListener', () => {
   let worker: jest.Mocked<ServiceWorker>;
   let config: jest.Mocked<ShippingInformationConfig>;
 
-  const simplePayload = {
+  const mockPayload = {
     id_service: 30,
     payload:
       '{"edi":null,"idLegacy":2237106,"service":{"id":30},"shipper_branch":{"document":{"type":2,"number":"24230747000285"},"name":"MAGAZINE LUIZA"}}',
@@ -46,12 +46,12 @@ describe('ShippingInformationListener', () => {
   it('should successfully process any payload', async () => {
     worker.process.mockResolvedValueOnce(undefined);
 
-    await listener.handleMessage(simplePayload);
+    await listener.handleMessage(mockPayload);
 
     // eslint-disable-next-line @typescript-eslint/unbound-method
     expect(worker.process).toHaveBeenCalledTimes(1);
     // eslint-disable-next-line @typescript-eslint/unbound-method
-    expect(worker.process).toHaveBeenCalledWith(simplePayload);
+    expect(worker.process).toHaveBeenCalledWith(mockPayload);
   });
 
   it('should retry if the worker fails and then succeed', async () => {
@@ -59,7 +59,7 @@ describe('ShippingInformationListener', () => {
       .mockRejectedValueOnce(new Error('fail 1'))
       .mockResolvedValueOnce(undefined);
 
-    await listener.handleMessage(simplePayload);
+    await listener.handleMessage(mockPayload);
 
     // eslint-disable-next-line @typescript-eslint/unbound-method
     expect(worker.process).toHaveBeenCalledTimes(2);
@@ -68,7 +68,7 @@ describe('ShippingInformationListener', () => {
   it('should send to Dead Letter Queue if all attempts fail', async () => {
     worker.process.mockRejectedValue(new Error('always fail'));
 
-    await listener.handleMessage(simplePayload);
+    await listener.handleMessage(mockPayload);
 
     // eslint-disable-next-line @typescript-eslint/unbound-method
     expect(worker.process).toHaveBeenCalledTimes(3);
@@ -95,7 +95,7 @@ describe('ShippingInformationListener', () => {
   it('should respect the configured maxRetries', async () => {
     worker.process.mockRejectedValue(new Error('fail'));
 
-    await listener.handleMessage(simplePayload);
+    await listener.handleMessage(mockPayload);
 
     // eslint-disable-next-line @typescript-eslint/unbound-method
     expect(worker.process).toHaveBeenCalledTimes(
